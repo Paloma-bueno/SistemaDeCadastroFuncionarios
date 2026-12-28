@@ -1,254 +1,147 @@
-\# Sistema de Cadastro de Funcionários
+# Sistema de Cadastro de Funcionários
 
+Aplicação desktop desenvolvida em Java, com interface gráfica construída utilizando Java Swing. O projeto tem como objetivo praticar conceitos de Programação Orientada a Objetos (POO), organização em camadas, arquitetura MVC e padrão DAO.
 
+O sistema permite cadastrar e consultar funcionários, realizar validações dos dados informados e armazenar os registros em um arquivo TXT.
 
-Aplicação desktop desenvolvida em Java com o objetivo de praticar os conceitos de Programação Orientada a Objetos (POO), organização em camadas e arquitetura MVC com DAO.
+## Objetivo do Projeto
 
+Este projeto foi desenvolvido como atividade prática de aprendizagem, com foco na construção de uma aplicação Java organizada em diferentes camadas, buscando aplicar os conceitos estudados durante a formação acadêmica.
 
+## Funcionalidades
 
-O sistema permite cadastrar, consultar e gerenciar informações de funcionários por meio de uma interface gráfica desenvolvida com Java Swing.
+- Cadastro de funcionários.
+- Consulta dos funcionários cadastrados.
+- Limpeza dos campos do formulário.
+- Validação de campos obrigatórios.
+- Verificação do CPF com 11 dígitos.
+- Validação do formato de telefone.
+- Validação do CEP.
+- Verificação do formato de e-mail.
+- Validação de idade mínima de 18 anos.
+- Verificação das siglas das 27 unidades federativas brasileiras.
+- Validação do número do endereço, incluindo formatos como `S/N` e `12B`.
+- Armazenamento dos registros em arquivo TXT.
 
+## Tecnologias e Ferramentas
 
+- **Java:** linguagem de programação.
+- **Java Swing:** desenvolvimento da interface gráfica.
+- **MigLayout:** organização dos componentes da interface.
+- **POO:** organização do código por meio de classes, atributos e métodos.
+- **MVC:** separação entre Model, View e Controller.
+- **DAO (Data Access Object):** organização das operações de persistência e consulta.
+- **Manipulação de arquivos:** leitura e escrita de informações em arquivos TXT.
+- **Eclipse IDE:** ambiente de desenvolvimento utilizado.
 
-\## Objetivo do Projeto
-
-
-
-Este projeto foi desenvolvido como atividade prática de aprendizagem, com foco na aplicação dos conceitos de Java, manipulação de arquivos e separação de responsabilidades entre as classes.
-
-
-
-\## Funcionalidades
-
-
-
-\- Cadastro de funcionários.
-
-\- Consulta dos funcionários cadastrados.
-
-\- Limpeza dos campos do formulário.
-
-\- Validação dos dados informados.
-
-\- Verificação de CPF com 11 dígitos.
-
-\- Validação de telefone e CEP.
-
-\- Verificação do formato de e-mail.
-
-\- Validação de idade mínima.
-
-\- Verificação de UF com as siglas das unidades federativas brasileiras.
-
-\- Validação do número do endereço, incluindo formatos como S/N e 12B.
-
-\- Armazenamento dos registros em arquivo TXT.
-
-
-
-\## Tecnologias e Ferramentas
-
-
-
-\- \*\*Java:\*\* linguagem de programação.
-
-\- \*\*Java Swing:\*\* desenvolvimento da interface gráfica.
-
-\- \*\*POO:\*\* organização do código por meio de classes, atributos e métodos.
-
-\- \*\*MVC:\*\* separação entre Model, View e Controller.
-
-\- \*\*DAO:\*\* organização das operações de persistência e consulta de dados.
-
-\- \*\*Manipulação de arquivos:\*\* leitura e escrita de informações em arquivos TXT.
-
-
-
-\## Organização do Projeto
-
-
+## Organização do Projeto
 
 ```text
-
-FormularioDeCadastro/
-
+SistemaDeCadastroFuncionarios/
 │
-
 ├── src/
-
 │   ├── controller/
-
-│   │   └── FuncionarioControler.java
-
+│   │   ├── FuncionarioControler.java
+│   │   └── Main.java
 │   │
-
 │   ├── dao/
-
 │   │   └── FuncionarioDAO.java
-
 │   │
-
 │   ├── model/
-
 │   │   └── FuncionarioModelo.java
-
 │   │
-
-│   └── view/
-
-│       ├── JanelaCadastroFuncionario.java
-
+│   ├── view/
+│   │   └── JanelaCadastroFuncionario.java
+│   │
+│   └── dados/
 │       └── cadastroFuncionarios.txt
-
 │
-
-└── README.md
-
+├── .settings/
+├── bin/ (gerada localmente pelo Eclipse)
+├── .classpath
+├── .project
+├── .gitignore
+├── README.md
+├── com.miglayout.core_11.4.3.jar
+└── com.miglayout.swing_11.4.3.jar
 ```
 
+## Arquitetura MVC + DAO
 
+O projeto utiliza a arquitetura MVC (Model-View-Controller), com o padrão DAO para separar as operações de persistência.
 
-\## Arquitetura MVC + DAO
+**Model:** representa os dados do funcionário e contém métodos relacionados às validações das informações.
 
+**View:** contém a interface gráfica desenvolvida com Java Swing, incluindo campos de cadastro, botões e área de consulta.
 
+**Controller:** realiza a comunicação entre a interface, o modelo e a camada de persistência, controlando as ações executadas pelo usuário.
 
-O projeto foi organizado de acordo com o padrão MVC, utilizando também o padrão DAO para separar as operações de persistência.
+**DAO (Data Access Object):** responsável pelas operações de gravação e consulta dos registros no arquivo TXT.
 
+## Validações
 
+Foram implementadas verificações para reduzir o armazenamento de informações inválidas:
 
-\*\*Model:\*\* representa os dados do funcionário e concentra os métodos de validação das informações.
+- Preenchimento dos campos obrigatórios.
+- CPF com 11 dígitos numéricos.
+- Telefone com formato definido.
+- CEP com 8 dígitos numéricos.
+- Formato de e-mail.
+- Idade mínima de 18 anos.
+- Siglas válidas das unidades federativas brasileiras.
+- Número do endereço, incluindo formatos especiais.
 
+**Observação:** a validação atual do CPF verifica a quantidade de dígitos, mas ainda não realiza o cálculo dos dígitos verificadores oficiais.
 
+## Como Executar
 
-\*\*View:\*\* contém a interface gráfica desenvolvida com Java Swing, incluindo os campos de cadastro, botões e área de consulta.
+### Pré-requisitos
 
+- Java JDK instalado.
+- Eclipse IDE.
+- Bibliotecas MigLayout incluídas no projeto.
 
+### Importação no Eclipse
 
-\*\*Controller:\*\* realiza a comunicação entre a interface, o modelo e a camada de persistência, controlando as ações executadas pelo usuário.
+1. Clone o repositório:
 
+```bash
+git clone https://github.com/Paloma-bueno/SistemaDeCadastroFuncionarios.git
+```
 
+2. Abra o Eclipse.
+3. Acesse `File → Import`.
+4. Selecione `General → Existing Projects into Workspace`.
+5. Clique em `Next`.
+6. Selecione a pasta do projeto clonado.
+7. Finalize a importação.
+8. Verifique se os arquivos JAR do MigLayout estão reconhecidos no Build Path.
+9. Localize a classe `Main.java`, dentro do pacote `controller`.
+10. Execute a classe como aplicação Java.
 
-\*\*DAO (Data Access Object):\*\* responsável pelas operações de gravação e consulta dos registros no arquivo TXT.
+## Aprendizados
 
+Durante o desenvolvimento, foram trabalhados os seguintes conceitos:
 
+- Programação Orientada a Objetos.
+- Organização de projetos em pacotes.
+- Desenvolvimento de interfaces gráficas com Swing.
+- Tratamento de eventos e ações dos botões.
+- Validação e manipulação de dados.
+- Leitura e escrita de arquivos.
+- Separação de responsabilidades utilizando MVC.
+- Persistência de dados utilizando DAO.
 
-\## Validações
+## Próximas Melhorias
 
+- Implementar consulta individual por CPF.
+- Aprimorar a validação dos dígitos verificadores do CPF.
+- Melhorar o tratamento de exceções.
+- Integrar uma API de consulta de CEP.
+- Substituir a persistência em TXT por um banco de dados relacional.
+- Aprimorar a interface gráfica.
 
+---
 
-Para evitar o armazenamento de informações inválidas, foram implementadas verificações nos dados preenchidos pelo usuário.
-
-
-
-Entre elas:
-
-
-
-\- Campos obrigatórios.
-
-\- Formato do CPF.
-
-\- Formato do telefone.
-
-\- Formato do CEP.
-
-\- Estrutura do endereço.
-
-\- Formato do e-mail.
-
-\- Idade mínima de 18 anos.
-
-\- Siglas válidas das unidades federativas brasileiras.
-
-
-
-\## Como Executar
-
-
-
-1\. Clone este repositório:
-
-
-
-&#x20;  ```bash
-
-&#x20;  git clone URL\_DO\_REPOSITORIO
-
-&#x20;  ```
-
-
-
-2\. Abra o projeto em uma IDE compatível com Java, como Eclipse ou IntelliJ IDEA.
-
-
-
-3\. Verifique se a estrutura de pacotes está configurada corretamente.
-
-
-
-4\. Execute a classe principal do projeto.
-
-
-
-5\. Utilize a interface gráfica para realizar os cadastros e consultas.
-
-
-
-\## Aprendizados
-
-
-
-Durante o desenvolvimento, foram trabalhados conceitos importantes para a construção de aplicações Java:
-
-
-
-\- Programação Orientada a Objetos.
-
-\- Organização de projetos em pacotes.
-
-\- Implementação de interfaces gráficas com Swing.
-
-\- Tratamento de eventos e ações dos botões.
-
-\- Validação e manipulação de dados.
-
-\- Leitura e escrita de arquivos.
-
-\- Integração entre Model, View, Controller e DAO.
-
-
-
-\## Próximas Melhorias
-
-
-
-\- Implementar consulta por CPF.
-
-\- Melhorar o tratamento de exceções.
-
-\- Integrar uma API de consulta de CEP.
-
-\- Substituir a persistência em TXT por um banco de dados relacional.
-
-\- Aprimorar a interface gráfica.
-
-
-
-\---
-
-
-
-\*\*Status:\*\* Projeto acadêmico em desenvolvimento.
-
-
-
-Desenvolvido para fins de estudo e prática de Java.
-
-
-
-
-
-
-
-
+**Status:** Projeto acadêmico desenvolvido para fins de estudo e prática de Java.
 
