@@ -1,0 +1,11 @@
+# Arquivos compilados
+/bin/
+*.class
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
+
+# Dados locais de cadastro
+/src/dados/cadastroFuncionarios.txt
