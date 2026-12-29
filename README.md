@@ -14,18 +14,22 @@ Este projeto foi desenvolvido como atividade prática de aprendizagem, com foco 
 - Consulta dos funcionários cadastrados.
 - Limpeza dos campos do formulário.
 - Validação de campos obrigatórios.
-- Verificação do CPF com 11 dígitos.
-- Validação do formato de telefone.
-- Validação do CEP.
+- Máscara automática para CPF (`000.000.000-00`).
+- Verificação do CPF com 11 dígitos numéricos.
+- Máscara automática para CEP (`00000-000`).
+- Validação do CEP com 8 dígitos numéricos.
+- Máscara automática para telefone celular (`(00) 00000-0000`).
+- Validação de telefone celular com 11 dígitos numéricos.
 - Verificação do formato de e-mail.
 - Validação de idade mínima de 18 anos.
 - Verificação das siglas das 27 unidades federativas brasileiras.
 - Validação do número do endereço, incluindo formatos como `S/N` e `12B`.
 - Armazenamento dos registros em arquivo TXT.
+- Exibição dos funcionários cadastrados em uma área de consulta com rolagem.
 
 ## Tecnologias e Ferramentas
 
-- **Java:** linguagem de programação.
+- **Java JDK 21:** linguagem e ambiente de desenvolvimento.
 - **Java Swing:** desenvolvimento da interface gráfica.
 - **MigLayout:** organização dos componentes da interface.
 - **POO:** organização do código por meio de classes, atributos e métodos.
@@ -50,20 +54,20 @@ SistemaDeCadastroFuncionarios/
 │   ├── model/
 │   │   └── FuncionarioModelo.java
 │   │
-│   ├── view/
-│   │   └── JanelaCadastroFuncionario.java
-│   │
-│   └── dados/
-│       └── cadastroFuncionarios.txt
+│   └── view/
+│       └── JanelaCadastroFuncionario.java
 │
 ├── .settings/
 ├── .classpath
 ├── .project
+├── .gitattributes
 ├── .gitignore
 ├── README.md
 ├── com.miglayout.core_11.4.3.jar
 └── com.miglayout.swing_11.4.3.jar
 ```
+
+**Observação:** a pasta `src/dados/` e o arquivo `cadastroFuncionarios.txt` são criados automaticamente durante a execução do sistema, quando necessário. O arquivo de dados é ignorado pelo Git para evitar a publicação de informações cadastradas localmente.
 
 ## Arquitetura MVC + DAO
 
@@ -83,12 +87,14 @@ Foram implementadas verificações para reduzir o armazenamento de informações
 
 - Preenchimento dos campos obrigatórios.
 - CPF com 11 dígitos numéricos.
-- Telefone com formato definido.
+- Telefone celular com 11 dígitos numéricos.
 - CEP com 8 dígitos numéricos.
 - Formato de e-mail.
 - Idade mínima de 18 anos.
 - Siglas válidas das unidades federativas brasileiras.
 - Número do endereço, incluindo formatos especiais.
+
+Os campos de CPF, CEP e telefone possuem máscaras de preenchimento automático para facilitar a digitação e padronizar a apresentação dos dados.
 
 **Observação:** a validação atual do CPF verifica a quantidade de dígitos, mas ainda não realiza o cálculo dos dígitos verificadores oficiais.
 
@@ -96,7 +102,7 @@ Foram implementadas verificações para reduzir o armazenamento de informações
 
 ### Pré-requisitos
 
-- Java JDK instalado.
+- Java JDK 21.
 - Eclipse IDE.
 - Bibliotecas MigLayout incluídas no projeto.
 
@@ -127,6 +133,7 @@ Durante o desenvolvimento, foram trabalhados os seguintes conceitos:
 - Desenvolvimento de interfaces gráficas com Swing.
 - Tratamento de eventos e ações dos botões.
 - Validação e manipulação de dados.
+- Utilização de máscaras para campos formatados.
 - Leitura e escrita de arquivos.
 - Separação de responsabilidades utilizando MVC.
 - Persistência de dados utilizando DAO.
@@ -143,4 +150,3 @@ Durante o desenvolvimento, foram trabalhados os seguintes conceitos:
 ---
 
 **Status:** Projeto acadêmico desenvolvido para fins de estudo e prática de Java.
-

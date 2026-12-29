@@ -25,6 +25,8 @@ import javax.swing.text.MaskFormatter;
 
 import net.miginfocom.swing.MigLayout;
 import java.awt.SystemColor;
+import javax.swing.border.SoftBevelBorder;
+import javax.swing.JScrollPane;
 
 public class JanelaCadastroFuncionario extends JFrame {
 
@@ -71,6 +73,7 @@ public class JanelaCadastroFuncionario extends JFrame {
 	 */
 	@SuppressWarnings("unchecked")
 	public JanelaCadastroFuncionario() {
+		setBackground(new Color(243, 246, 250));
 		setForeground(new Color(0, 0, 0));
 		setTitle("Sistema de Cadastro de Funcionários ");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -81,7 +84,7 @@ public class JanelaCadastroFuncionario extends JFrame {
 		contentPane.setLayout(new BorderLayout(0, 0));
 
 		JPanel painelDados = new JPanel();
-		painelDados.setBackground(SystemColor.activeCaption);
+		painelDados.setBackground(new Color(243, 246, 250));
 		painelDados.setBorder(new BevelBorder(BevelBorder.LOWERED, null, null, null, null));
 		contentPane.add(painelDados, BorderLayout.NORTH);
 		painelDados.setLayout(new MigLayout("", "[38px][grow][grow]", "[16px]"));
@@ -98,9 +101,9 @@ public class JanelaCadastroFuncionario extends JFrame {
 		lblCPF.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		painelDados.add(lblCPF, "cell 1 0");
 
-		fieldCPF = new JTextField();
+		fieldCPF = criarCampoFormatado("###.###.###-##"); 
 		painelDados.add(fieldCPF, "cell 1 0");
-		fieldCPF.setColumns(15);
+		fieldCPF.setColumns(14);
 
 		JLabel lblDataNasc = new JLabel("Data de Nascimento: ");
 		lblDataNasc.setFont(new Font("Tahoma", Font.PLAIN, 13));
@@ -121,23 +124,26 @@ public class JanelaCadastroFuncionario extends JFrame {
 		painelDados.add(boxEstadoCivil, "cell 2 0");
 
 		JPanel painelBotoes = new JPanel();
-		painelBotoes.setBackground(SystemColor.activeCaption);
-		painelBotoes.setBorder(new BevelBorder(BevelBorder.LOWERED, null, null, null, null));
+		painelBotoes.setBackground(new Color(243, 246, 250));
+		painelBotoes.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(213, 222, 232), new Color(213, 222, 232), new Color(213, 222, 232), new Color(213, 222, 232)));
 		FlowLayout flowLayout_1 = (FlowLayout) painelBotoes.getLayout();
-		flowLayout_1.setAlignment(FlowLayout.LEFT);
+		flowLayout_1.setAlignment(FlowLayout.RIGHT);
 		contentPane.add(painelBotoes, BorderLayout.SOUTH);
 
 		btnCadastrar = new JButton("Cadastrar");
+		btnCadastrar.setBackground(new Color(82, 121, 157));
 		btnCadastrar.setForeground(SystemColor.windowText);
 		btnCadastrar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		painelBotoes.add(btnCadastrar);
 
 		btnConsultar = new JButton("Consultar");
+		btnConsultar.setBackground(new Color(220, 229, 238));
 		btnConsultar.setForeground(SystemColor.windowText);
 		btnConsultar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		painelBotoes.add(btnConsultar);
 
 		btnLimpar = new JButton("Limpar");
+		btnLimpar.setBackground(new Color(220, 229, 238));
 		btnLimpar.setForeground(SystemColor.inactiveCaptionText);
 		btnLimpar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		painelBotoes.add(btnLimpar);
@@ -148,7 +154,7 @@ public class JanelaCadastroFuncionario extends JFrame {
 		painelMisto.setLayout(new MigLayout("", "[650px,grow]", "[34px][10px][grow]"));
 
 		JPanel painelEndereco = new JPanel();
-		painelEndereco.setBackground(SystemColor.activeCaption);
+		painelEndereco.setBackground(new Color(243, 246, 250));
 		painelEndereco.setBorder(new BevelBorder(BevelBorder.LOWERED, null, null, null, null));
 		painelMisto.add(painelEndereco, "cell 0 0,growx,aligny top");
 		painelEndereco.setLayout(new MigLayout("", "[46px][grow][grow][grow]", "[14px]"));
@@ -159,7 +165,7 @@ public class JanelaCadastroFuncionario extends JFrame {
 
 		fieldEndereco = new JTextField();
 		painelEndereco.add(fieldEndereco, "flowx,cell 1 0,growx");
-		fieldEndereco.setColumns(10);
+		fieldEndereco.setColumns(16);
 		
 		lblNumero = new JLabel("Nº");
 		lblNumero.setFont(new Font("Tahoma", Font.PLAIN, 13));
@@ -173,9 +179,9 @@ public class JanelaCadastroFuncionario extends JFrame {
 		lblCep.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		painelEndereco.add(lblCep, "cell 1 0");
 		
-		fieldCep = new JTextField();
+		fieldCep = criarCampoFormatado("#####-###"); 
 		painelEndereco.add(fieldCep, "cell 1 0");
-		fieldCep.setColumns(10);
+		fieldCep.setColumns(9);
 
 		JLabel lblUf = new JLabel("UF: ");
 		lblUf.setFont(new Font("Tahoma", Font.PLAIN, 13));
@@ -183,15 +189,15 @@ public class JanelaCadastroFuncionario extends JFrame {
 
 		fieldUF = new JTextField();
 		painelEndereco.add(fieldUF, "flowx,cell 2 0,growx");
-		fieldUF.setColumns(10);
+		fieldUF.setColumns(12);
 
 		JLabel lblTelefone = new JLabel("Telefone: ");
 		lblTelefone.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		painelEndereco.add(lblTelefone, "cell 2 0");
 
-		fieldTelefone = new JTextField();
+		fieldTelefone = criarCampoFormatado("(##) #####-####");
 		painelEndereco.add(fieldTelefone, "flowx,cell 3 0,growx");
-		fieldTelefone.setColumns(10);
+		fieldTelefone.setColumns(16);
 
 		JLabel lblEmail = new JLabel("E-mail: ");
 		lblEmail.setFont(new Font("Tahoma", Font.PLAIN, 13));
@@ -202,7 +208,7 @@ public class JanelaCadastroFuncionario extends JFrame {
 		fieldEmail.setColumns(15);
 
 		JPanel painelSexo = new JPanel();
-		painelSexo.setBackground(SystemColor.activeCaption);
+		painelSexo.setBackground(new Color(243, 246, 250));
 		painelSexo.setBorder(new BevelBorder(BevelBorder.LOWERED, null, null, null, null));
 		FlowLayout fl_painelSexo = (FlowLayout) painelSexo.getLayout();
 		fl_painelSexo.setAlignment(FlowLayout.LEFT);
@@ -213,12 +219,12 @@ public class JanelaCadastroFuncionario extends JFrame {
 		painelSexo.add(lblSexo);
 
 		rdbtnFeminino = new JRadioButton("Feminino");
-		rdbtnFeminino.setBackground(SystemColor.activeCaption);
+		rdbtnFeminino.setBackground(new Color(243, 246, 250));
 		rdbtnFeminino.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		painelSexo.add(rdbtnFeminino);
 
 		rdbtnMasculino = new JRadioButton("Masculino");
-		rdbtnMasculino.setBackground(SystemColor.activeCaption);
+		rdbtnMasculino.setBackground(new Color(243, 246, 250));
 		rdbtnMasculino.setFont(new Font("Tahoma", Font.PLAIN, 13));
 		painelSexo.add(rdbtnMasculino);
 
@@ -233,7 +239,14 @@ public class JanelaCadastroFuncionario extends JFrame {
 		painelSexo.add(boxProfissao);
 
 		areaDescricao = new JTextArea();
-		painelMisto.add(areaDescricao, "cell 0 2,grow");
+
+		areaDescricao.setEditable(false);
+		areaDescricao.setLineWrap(true);
+		areaDescricao.setWrapStyleWord(true);
+
+		JScrollPane painelScroll = new JScrollPane(areaDescricao);
+
+		painelMisto.add(painelScroll, "cell 0 2,grow");
 
 	}
 
@@ -241,26 +254,27 @@ public class JanelaCadastroFuncionario extends JFrame {
 	public boolean consultarCampos() {
 		
 		if (this.getFieldNome().getText().trim().isEmpty() 
-				|| this.getFieldCPF().getText().trim().isEmpty()
+				|| this.getFieldCPF().getText().replaceAll("[^0-9]", "").isEmpty()
 				|| this.getFieldNascimento().getText().trim().isEmpty()
 				|| this.getFieldEndereco().getText().trim().isEmpty() 
 				|| this.getFieldNumero().getText().trim().isEmpty()
-				|| this.getFieldCep().getText().trim().isEmpty()
+				|| this.getFieldCep().getText().replaceAll("[^0-9]","").isEmpty()
 				|| this.getFieldUF().getText().trim().isEmpty()
 				|| this.getFieldEmail().getText().trim().isEmpty()
-				|| this.getFieldTelefone().getText().trim().isEmpty()) {
+				|| this.getFieldTelefone().getText().replaceAll("[^0-9]","").isEmpty()){
 			
 			JOptionPane.showMessageDialog(btnCadastrar, "Erro, preencha todos os campos para cadastrar!");
 			return false;
-			
-		}if (this.boxEstadoCivil.getSelectedItem() == null
+		}
+	
+		if (this.boxEstadoCivil.getSelectedItem() == null
 				|| this.boxEstadoCivil.getSelectedItem().equals("Selecione")) {
 			
 			JOptionPane.showMessageDialog(boxEstadoCivil, "Selecione um item para prosseguir.");
 			return false;
 			
 		}if(this.boxProfissao.getSelectedItem() == null 
-				|| this.boxProfissao.equals("Informe")) {
+				|| this.boxProfissao.getSelectedItem().equals("Informe")) {
 			
 			JOptionPane.showMessageDialog(boxProfissao, "Selecione uma profissão!");
 			return false; 
@@ -274,6 +288,21 @@ public class JanelaCadastroFuncionario extends JFrame {
 		return true; 
 	}
 
+	private JFormattedTextField criarCampoFormatado(String mascara) {
+		try {
+			MaskFormatter formato = new MaskFormatter(mascara); 
+			formato.setPlaceholderCharacter(' ');
+			JFormattedTextField campo = new JFormattedTextField(formato); 
+			
+			return campo; 
+		}catch(ParseException e) {
+			throw new IllegalArgumentException("Erro ao criar máscara do campo.", e); 
+		}
+	}
+	
+	
+	
+	
 	public JTextField getFieldNome() {
 		return fieldNome;
 	}
@@ -425,8 +454,6 @@ public class JanelaCadastroFuncionario extends JFrame {
 	public void setFieldCep(JTextField fieldCep) {
 		this.fieldCep = fieldCep;
 	}
-	
-	
 	
 
 	

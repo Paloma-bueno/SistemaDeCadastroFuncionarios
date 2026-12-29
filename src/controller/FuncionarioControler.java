@@ -45,6 +45,11 @@ public class FuncionarioControler implements ActionListener {
 
 	
 	
+	private String somenteNumeros(String valor) {
+		return valor.replaceAll("[^0-9]", ""); 
+	}
+	
+	
 	public void cadastrar() {
 
 		if (!this.jan.consultarCampos()) {
@@ -53,7 +58,7 @@ public class FuncionarioControler implements ActionListener {
 
 		try {
 			model.setNome(this.jan.getFieldNome().getText());
-			model.setCpf(this.jan.getFieldCPF().getText());
+			model.setCpf(somenteNumeros(this.jan.getFieldCPF().getText()));
 			
 			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); 
 
@@ -62,15 +67,15 @@ public class FuncionarioControler implements ActionListener {
 
 			model.setEndereco(this.jan.getFieldEndereco().getText());
 			model.setNumero(this.jan.getFieldNumero().getText()); 
-			model.setCep(this.jan.getFieldCep().getText()); 
+			model.setCep(somenteNumeros(this.jan.getFieldCep().getText())); 
 			model.setUf(this.jan.getFieldUF().getText());
-			model.setTelefone(this.jan.getFieldTelefone().getText());
+			model.setTelefone(somenteNumeros(this.jan.getFieldTelefone().getText()));
 			model.setEmail(this.jan.getFieldEmail().getText());
 
 			model.setProfissao(this.jan.getBoxProfissao().getSelectedItem().toString());
 
 			if (this.jan.getRdbtnFeminino().isSelected()) {
-				model.setSexo("Ferminino");
+				model.setSexo("Feminino");
 			} else {
 				model.setSexo("Masculino");
 			}
@@ -87,6 +92,7 @@ public class FuncionarioControler implements ActionListener {
 				return;
 			}if(!model.validarEmail()) {
 				JOptionPane.showMessageDialog(jan, "E-mail inválido!");
+				return; 
 			}
 			if(!model.validarIdadeMinima()) {
 				JOptionPane.showMessageDialog(jan, "Funcionário precisa ter pelo menos 18 anos!"); 
