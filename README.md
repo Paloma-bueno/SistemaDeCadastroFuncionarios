@@ -57,7 +57,6 @@ SistemaDeCadastroFuncionarios/
 │       └── cadastroFuncionarios.txt
 │
 ├── .settings/
-├── bin/ (gerada localmente pelo Eclipse)
 ├── .classpath
 ├── .project
 ├── .gitignore
